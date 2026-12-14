@@ -22,11 +22,19 @@ const Network = (() => {
       secure: true,
       debug: 1,
       config: {
+        // Keep STUN for direct connections and add PeerJS TURN relays.
+        // TURN is needed when direct NAT traversal fails (common on some
+        // mobile, office, VPN and restrictive home networks).
         iceServers: [
           { urls: 'stun:stun.l.google.com:19302' },
-          { urls: 'stun:stun1.l.google.com:19302' },
-          { urls: 'stun:stun2.l.google.com:19302' },
-          { urls: 'stun:global.stun.twilio.com:3478' }
+          {
+            urls: [
+              'turn:eu-0.turn.peerjs.com:3478',
+              'turn:us-0.turn.peerjs.com:3478'
+            ],
+            username: 'peerjs',
+            credential: 'peerjsp'
+          }
         ]
       }
     };
@@ -117,7 +125,7 @@ const Network = (() => {
         if (done) return;
         done = true;
         clearTimeout(timer);
-        reject(new Error('Ошибка подключения. Попроси друга создать комнату заново.'));
+        reject(new Error('Ошибка подключения (' + (err.type || err.message || 'unknown') + '). Проверьте код и сеть обоих игроков; если ошибка повторяется, создайте комнату заново.'));
       });
 
       peer.on('error', (err) => {

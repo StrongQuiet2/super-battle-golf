@@ -430,6 +430,14 @@
     btnCreate.disabled = true;
   });
 
+  Network.setHandler('onStatus', (message) => {
+    lobbyStatus.textContent = message;
+  });
+
+  Network.setHandler('onIncoming', (peerId) => {
+    lobbyStatus.textContent = 'Запрос друга получен (' + peerId + '). Устанавливаем соединение...';
+  });
+
   Network.setHandler('onConnected', (host) => {
     isConnected = true;
     myPlayer = host ? 0 : 1;

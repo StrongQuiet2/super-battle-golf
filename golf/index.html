@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Super Battle Golf</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+</head>
+<body>
+  <div id="app">
+    <!-- LOBBY -->
+    <div id="lobby" class="screen">
+      <div class="logo">
+        <h1>SUPER<br>BATTLE<br>GOLF</h1>
+        <p class="subtitle">Онлайн мини-гольф с баттлами</p>
+      </div>
+
+      <div class="lobby-box">
+        <button id="btn-create" class="btn primary">Создать комнату</button>
+
+        <div class="divider">или</div>
+
+        <div class="join-row">
+          <input id="room-code" type="text" maxlength="6" placeholder="КОД КОМНАТЫ" autocomplete="off" />
+          <button id="btn-join" class="btn">Войти</button>
+        </div>
+
+        <p id="lobby-status" class="status"></p>
+        <p id="room-display" class="room-code-display hidden"></p>
+      </div>
+
+      <div class="howto">
+        <h3>Как играть</h3>
+        <ul>
+          <li>Создай комнату и отправь код другу</li>
+          <li>Тяни мышкой / пальцем от своего мяча, чтобы прицелиться</li>
+          <li>Отпусти — удар! Можно сбивать мяч соперника</li>
+          <li>Собирай баффы: ⚡ мощь, ❄️ лёд, 🐌 липкость, 🚀 ускорение, 🛡️ щит</li>
+          <li>Каждая партия — случайная карта</li>
+          <li>Кто первым загонит мяч в лунку — побеждает</li>
+        </ul>
+        <a href="../" style="display:inline-block;margin-top:18px;color:#81c784;text-decoration:none;font-size:0.9rem">← Все игры</a>
+      </div>
+    </div>
+
+    <!-- GAME -->
+    <div id="game" class="screen hidden">
+      <div id="hud">
+        <div class="player-info p1">
+          <span class="dot"></span>
+          <span id="p1-name">Игрок 1</span>
+          <span id="p1-strokes">Удары: 0</span>
+        </div>
+        <div class="center-info">
+          <div id="turn-text">Твой ход</div>
+          <div id="status-text"></div>
+        </div>
+        <div class="player-info p2">
+          <span id="p2-strokes">Удары: 0</span>
+          <span id="p2-name">Игрок 2</span>
+          <span class="dot"></span>
+        </div>
+      </div>
+
+      <canvas id="canvas"></canvas>
+
+      <div id="overlay-msg" class="hidden"></div>
+    </div>
+  </div>
+
+  <script src="js/network.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

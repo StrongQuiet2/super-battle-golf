@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Tether</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+</head>
+<body>
+  <div id="app">
+    <!-- LOBBY -->
+    <div id="lobby" class="screen">
+      <div class="logo">
+        <h1>TETHER</h1>
+        <p class="subtitle">Вы связаны. Выживает один.</p>
+      </div>
+
+      <div class="lobby-box">
+        <button id="btn-create" class="btn primary">Создать комнату</button>
+        <div class="divider">или</div>
+        <div class="join-row">
+          <input id="room-code" type="text" maxlength="6" placeholder="КОД КОМНАТЫ" autocomplete="off" />
+          <button id="btn-join" class="btn">Войти</button>
+        </div>
+        <p id="lobby-status" class="status"></p>
+        <p id="room-display" class="room-code-display hidden"></p>
+      </div>
+
+      <div class="howto">
+        <h3>Как играть</h3>
+        <ul>
+          <li>Вы оба привязаны эластичным тросом</li>
+          <li><b>WASD</b> или стрелки — движение</li>
+          <li>На телефоне — виртуальный джойстик</li>
+          <li>Растягивай трос и швыряй соперника в пропасть</li>
+          <li>Кто упал в дыру или за край — проиграл</li>
+        </ul>
+        <a href="../" class="back-link">← Все игры</a>
+      </div>
+    </div>
+
+    <!-- GAME -->
+    <div id="game" class="screen hidden">
+      <div id="hud">
+        <div class="player-info p1">
+          <span class="dot"></span>
+          <span>Игрок 1</span>
+        </div>
+        <div class="center-info">
+          <div id="turn-text">Сражайтесь!</div>
+          <div id="status-text"></div>
+        </div>
+        <div class="player-info p2">
+          <span>Игрок 2</span>
+          <span class="dot"></span>
+        </div>
+      </div>
+
+      <canvas id="canvas"></canvas>
+
+      <!-- Mobile joystick -->
+      <div id="joystick" class="hidden">
+        <div id="joy-base"></div>
+        <div id="joy-knob"></div>
+      </div>
+
+      <div id="overlay-msg" class="hidden"></div>
+    </div>
+  </div>
+
+  <script src="js/network.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

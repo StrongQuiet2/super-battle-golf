@@ -705,7 +705,17 @@
   Network.setHandler('onOpen', (code) => {
     roomDisplay.textContent = code;
     roomDisplay.classList.remove('hidden');
-    lobbyStatus.textContent = 'Ждём друга... Отправь ему этот код';
+    roomDisplay.title = 'Нажми чтобы скопировать';
+    roomDisplay.style.cursor = 'pointer';
+    roomDisplay.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(code);
+        lobbyStatus.textContent = 'Код скопирован! Отправь другу';
+      } catch (e) {
+        lobbyStatus.textContent = 'Скопируй код вручную и отправь другу';
+      }
+    };
+    lobbyStatus.textContent = 'Нажми на код чтобы скопировать и отправь другу';
     btnCreate.disabled = true;
   });
 

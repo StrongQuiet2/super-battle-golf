@@ -130,6 +130,9 @@ html, body {
   color: #b39ddb;
 }
 .room-code-display {
+  word-break: break-all;
+  font-size: 0.95rem;
+  letter-spacing: 1px;
   text-align: center;
   font-size: 1.8rem;
   font-weight: 900;

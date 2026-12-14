@@ -130,16 +130,29 @@ const Network = (() => {
   }
 
   function setupConnection(c) {
+    // The host's "connection" event can fire before the data channel is ready.
+    // Start the game only after the connection is actually open on both peers.
     conn = c;
-    conn.on('data', (data) => {
+    let announced = false;
+
+    const announceConnected = () => {
+      if (announced || !c.open) return;
+      announced = true;
+      if (handlers.onConnected) handlers.onConnected(isHost);
+    };
+
+    c.on('open', announceConnected);
+    c.on('data', (data) => {
       if (handlers.onData) handlers.onData(data);
     });
-    conn.on('close', () => {
-      conn = null;
+    c.on('close', () => {
+      if (conn === c) conn = null;
       if (handlers.onDisconnected) handlers.onDisconnected();
     });
-    conn.on('error', (err) => console.error('Conn error', err));
-    if (handlers.onConnected) handlers.onConnected(isHost);
+    c.on('error', (err) => console.error('Conn error', err));
+
+    // On the joining side, the connection may already be open here.
+    announceConnected();
   }
 
   function send(data) {

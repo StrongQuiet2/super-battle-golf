@@ -944,19 +944,27 @@
   });
 
   btnJoin.addEventListener('click', async () => {
-    const code = roomInput.value.trim().toUpperCase();
-    if (code.length < 4) {
-      lobbyStatus.textContent = 'Введи код комнаты (5 символов)';
+    const code = roomInput.value.trim();
+    if (code.length < 5) {
+      lobbyStatus.textContent = 'Вставь полный код комнаты от друга';
       return;
     }
     lobbyStatus.textContent = 'Подключаемся...';
     btnCreate.disabled = true; btnJoin.disabled = true;
     try { await Network.join(code); }
     catch (err) {
-      lobbyStatus.textContent = 'Не удалось подключиться. Проверь код.';
+      lobbyStatus.textContent = 'Ошибка: ' + (err.message || 'не удалось подключиться');
       btnCreate.disabled = false; btnJoin.disabled = false;
     }
   });
+
+  
+  // PeerJS availability check
+  if (typeof Peer === 'undefined') {
+    lobbyStatus.textContent = 'Не загрузился PeerJS. Проверь интернет / отключи блокировщик рекламы';
+    btnCreate.disabled = true;
+    btnJoin.disabled = true;
+  }
 
   roomInput.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') btnJoin.click();

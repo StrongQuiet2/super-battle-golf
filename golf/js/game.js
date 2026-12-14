@@ -719,14 +719,6 @@
     btnCreate.disabled = true;
   });
 
-  Network.setHandler('onStatus', (message) => {
-    lobbyStatus.textContent = message;
-  });
-
-  Network.setHandler('onIncoming', (peerId) => {
-    lobbyStatus.textContent = 'Запрос друга получен (' + peerId + '). Устанавливаем соединение...';
-  });
-
   Network.setHandler('onConnected', (host) => {
     isConnected = true;
     myPlayer = host ? 0 : 1;
@@ -953,8 +945,8 @@
 
   btnJoin.addEventListener('click', async () => {
     const code = roomInput.value.trim();
-    if (code.length < 5) {
-      lobbyStatus.textContent = 'Вставь полный код комнаты от друга';
+    if (code.length !== 6) {
+      lobbyStatus.textContent = 'Введи шестизначный код комнаты от друга';
       return;
     }
     lobbyStatus.textContent = 'Подключаемся...';
@@ -967,9 +959,9 @@
   });
 
   
-  // PeerJS availability check
-  if (typeof Peer === 'undefined') {
-    lobbyStatus.textContent = 'Не загрузился PeerJS. Проверь интернет / отключи блокировщик рекламы';
+  // Socket.IO availability check
+  if (typeof window.io !== 'function') {
+    lobbyStatus.textContent = 'Не загрузился сетевой модуль. Проверь интернет / отключи блокировщик скриптов';
     btnCreate.disabled = true;
     btnJoin.disabled = true;
   }

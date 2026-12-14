@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Super Battle Golf</title>
   <link rel="stylesheet" href="css/style.css" />
-  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/socket.io-client@4.8.1/dist/socket.io.min.js"></script>
+  <script src="../server-config.js"></script>
+  <script>window.GAME_ID = "golf";</script>
 </head>
 <body>
   <div id="app">
@@ -22,7 +24,7 @@
         <div class="divider">или</div>
 
         <div class="join-row">
-          <input id="room-code" type="text" maxlength="80" placeholder="Вставь код комнаты" autocomplete="off" />
+          <input id="room-code" type="text" maxlength="6" placeholder="6-значный код" autocomplete="off" />
           <button id="btn-join" class="btn">Войти</button>
         </div>
 
@@ -33,7 +35,7 @@
       <div class="howto">
         <h3>Как играть</h3>
         <ul>
-          <li>Создай комнату и <b>скопируй полный код</b> другу</li>
+          <li>Создай комнату и отправь другу шестизначный код</li>
           <li>Тяни мышкой / пальцем от своего мяча, чтобы прицелиться</li>
           <li>Отпусти — удар! Можно сбивать мяч соперника</li>
           <li>Собирай баффы: ⚡ мощь, ❄️ лёд, 🐌 липкость, 🚀 ускорение, 🛡️ щит</li>
